@@ -23,7 +23,7 @@ const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemi
 // Number format: 91 + your 10-digit mobile (no + sign)
 // Example: +91 98001 23456 → 919800123456
 const MEMBERS = [
-  { name: 'Pratik', number: '919XXXXXXXXX' },  // ← YOUR number here
+  { name: 'Pratik', number: '919900782253' },  // ← YOUR number here
 ];
 
 // Your name shortcut for cleaner code
