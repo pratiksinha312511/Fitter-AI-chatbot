@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitQuest Bot — README</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --surface2: #1f1f1f;
+  --border: #2a2a2a;
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.12);
+  --gold: #f59e0b;
+  --gold-dim: rgba(245,158,11,0.12);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.12);
+  --red: #ef4444;
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,0.12);
+  --orange: #f97316;
+  --text: #f0f0f0;
+  --muted: #666;
+  --muted2: #444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 24px 60px;
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-dim);
+  border: 1px solid rgba(34,197,94,0.25);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  color: var(--green);
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 1.5s ease infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+h1.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+h1.hero-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--green) 0%, #86efac 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 520px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+/* ── SECTION HEADERS ── */
+.section {
+  padding: 64px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h2.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+
+/* ── HOW IT WORKS — TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--green), var(--gold), var(--purple), var(--blue));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  border: 2px solid var(--bg);
+}
+
+.timeline-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  flex: 1;
+  transition: border-color 0.2s;
+}
+
+.timeline-content:hover { border-color: var(--muted2); }
+
+.timeline-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.timeline-desc {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── XP CARDS ── */
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.xp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.xp-card:hover { transform: translateY(-3px); border-color: var(--muted2); }
+
+.xp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+
+.xp-card.s::before { background: var(--orange); }
+.xp-card.c::before { background: var(--blue); }
+.xp-card.d::before { background: var(--green); }
+.xp-card.n::before { background: var(--red); }
+.xp-card.w::before { background: var(--purple); }
+
+.xp-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+.xp-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 400; }
+.xp-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+.xp-card.s .xp-value { color: var(--orange); }
+.xp-card.c .xp-value { color: var(--blue); }
+.xp-card.d .xp-value { color: var(--green); }
+.xp-card.n .xp-value { color: var(--red); }
+.xp-card.w .xp-value { color: var(--purple); }
+
+.max-xp {
+  background: linear-gradient(135deg, var(--gold-dim), rgba(245,158,11,0.05));
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.max-xp-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+.max-xp-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--gold); }
+
+/* ── WHATSAPP CHAT ILLUSTRATION ── */
+.chat-window {
+  background: #0b141a;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #1f2c33;
+  max-width: 420px;
+}
+
+.chat-header {
+  background: #1f2c33;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--green), #16a34a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.chat-name { font-size: 15px; font-weight: 500; color: #e9edef; }
+.chat-status { font-size: 12px; color: var(--green); }
+
+.chat-body {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 300px;
+  background: #0b141a;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: slideIn 0.4s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.chat-msg.bot {
+  background: #1f2c33;
+  color: #e9edef;
+  align-self: flex-start;
+  border-radius: 0 8px 8px 8px;
+}
+
+.chat-msg.user {
+  background: #005c4b;
+  color: #e9edef;
+  align-self: flex-end;
+  border-radius: 8px 0 8px 8px;
+}
+
+.chat-msg.system {
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  color: var(--green);
+  align-self: center;
+  border-radius: 8px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  text-align: center;
+  max-width: 100%;
+  padding: 6px 14px;
+}
+
+.chat-time {
+  font-size: 10px;
+  color: #8696a0;
+  margin-top: 3px;
+  text-align: right;
+}
+
+.chat-bold { font-weight: 600; }
+.chat-green { color: var(--green); }
+.chat-gold { color: var(--gold); }
+
+/* ── ARCHITECTURE ── */
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.arch-node {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.arch-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.arch-body { flex: 1; }
+.arch-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 15px; }
+.arch-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.arch-arrow {
+  display: flex;
+  align-items: center;
+  padding: 4px 0 4px 26px;
+  color: var(--muted2);
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  gap: 8px;
+}
+
+.arch-arrow::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin-left: 25px;
+  flex-shrink: 0;
+}
+
+/* ── ENV VARS ── */
+.env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.env-table tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.env-table tr:last-child { border-bottom: none; }
+
+.env-table td {
+  padding: 14px 12px;
+  vertical-align: top;
+}
+
+.env-table td:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--green);
+  white-space: nowrap;
+  width: 240px;
+}
+
+.env-table td:last-child {
+  color: var(--muted);
+}
+
+.env-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ── CODE ── */
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #ccc;
+  overflow-x: auto;
+}
+
+.code-block .cm { color: var(--muted); }
+.code-block .ck { color: #7dd3fc; }
+.code-block .cv { color: var(--green); }
+.code-block .cs { color: var(--gold); }
+
+/* ── SETUP STEPS ── */
+.steps {
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.step-num {
+  counter-increment: step;
+  width: 36px; height: 36px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.step-body { flex: 1; padding-top: 6px; }
+.step-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--muted); }
+
+/* ── COST ── */
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.cost-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.cost-service { font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+.cost-price { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--green); }
+.cost-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ── TROUBLESHOOT ── */
+.trouble-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trouble-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.trouble-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.trouble-q { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+.trouble-a { font-size: 13px; color: var(--muted); }
+
+/* ── TWO COLUMN ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── INTENT TABLE ── */
+.intent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media(max-width:580px) { .intent-grid { grid-template-columns: 1fr; } }
+
+.intent-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.intent-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.intent-desc { font-size: 12px; color: var(--muted); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<div class="hero fade-in visible">
+  <div class="badge"><span class="badge-dot"></span> Personal · WhatsApp · AI-Powered</div>
+  <h1 class="hero-title">FitQuest<br><em>WhatsApp Bot</em></h1>
+  <p class="hero-sub">Your personal fitness coach that lives inside WhatsApp. Tracks workouts, answers nutrition questions, and sends an AI report every night at midnight.</p>
+  <div class="tech-pills">
+    <span class="pill">Node.js</span>
+    <span class="pill">Meta Cloud API</span>
+    <span class="pill">Gemini 2.5 Flash</span>
+    <span class="pill">Google Sheets</span>
+    <span class="pill">Railway</span>
+    <span class="pill">Free to run</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ── HOW IT WORKS ───────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">01 — Daily Flow</div>
+  <h2 class="section-title">What happens every day,<br>automatically</h2>
+
+  <div class="two-col" style="gap:32px; align-items:start;">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--green);">📢</div>
+        <div class="timeline-content">
+          <div class="timeline-time">8:00 PM IST — Every day</div>
+          <div class="timeline-title">Daily Poll Sent</div>
+          <div class="timeline-desc">Bot messages you asking what activities you completed today.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--blue);">💬</div>
+        <div class="timeline-content">
+          <div class="timeline-time">8 PM – Midnight IST</div>
+          <div class="timeline-title">Logging Window Open</div>
+          <div class="timeline-desc">Reply with your activities anytime. Bot merges replies — never overwrites what you already logged.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--gold);">⏰</div>
+        <div class="timeline-content">
+          <div class="timeline-time">10:00 PM IST</div>
+          <div class="timeline-title">Reminder (if needed)</div>
+          <div class="timeline-desc">Only fires if you haven't logged yet. Nudges you before midnight.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--purple);">🌙</div>
+        <div class="timeline-content">
+          <div class="timeline-time">12:00 AM IST</div>
+          <div class="timeline-title">AI Midnight Report</div>
+          <div class="timeline-desc">Gemini generates a personal summary — XP, what you did, what you missed, goal for tomorrow.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item" style="margin-bottom:0;">
+        <div class="timeline-dot" style="background:var(--orange);">🏆</div>
+        <div class="timeline-content">
+          <div class="timeline-time">Every 14 days</div>
+          <div class="timeline-title">Sprint Review</div>
+          <div class="timeline-desc">Total XP for 2 weeks, honest feedback, and a challenge goal for the next sprint.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT ILLUSTRATION -->
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">🏋️</div>
+        <div>
+          <div class="chat-name">FitCoach</div>
+          <div class="chat-status">● online</div>
+        </div>
+      </div>
+      <div class="chat-body">
+        <div class="chat-msg system">📅 Monday, 17 March — 8:00 PM</div>
+
+        <div class="chat-msg bot" style="animation-delay:0.1s">
+          🏋️ <span class="chat-bold">DAILY FITNESS CHECK</span><br><br>
+          Log what you did today:<br>
+          💪 strength &nbsp;+25 XP<br>
+          🏃 cardio &nbsp;&nbsp;&nbsp;+25 XP<br>
+          🥗 diet &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+20 XP<br>
+          🚭 nosmoke &nbsp;+20 XP<br>
+          👣 steps &nbsp;&nbsp;&nbsp;&nbsp;+10 XP
+          <div class="chat-time">8:00 PM</div>
+        </div>
+
+        <div class="chat-msg user" style="animation-delay:0.3s">
+          strength cardio diet
+          <div class="chat-time">8:14 PM ✓✓</div>
+        </div>
+
+        <div class="chat-msg bot" style="animation-delay:0.5s">
+          ✅ <span class="chat-bold">You're logged!</span><br><br>
+          Completed: 💪 🏃 🥗<br>
+          Missed: 🚭 👣<br><br>
+          <span class="chat-gold">XP Earned: 70/100 🔥</span>
+          <div class="chat-time">8:14 PM</div>
+        </div>
+
+        <div class="chat-msg system">🌙 12:00 AM</div>
+
+        <div class="chat-msg bot" style="animation-delay:0.7s">
+          🌙 <span class="chat-bold">DAILY REPORT</span><br><br>
+          Solid day Pratik! 70/100 XP.<br>
+          Nailed the training and diet.<br>
+          Steps slipped — aim for 8k tomorrow.<br><br>
+          <span class="chat-green">Goal: Hit 100 XP tomorrow 💪</span>
+          <div class="chat-time">12:00 AM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── XP SYSTEM ──────────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">02 — Scoring</div>
+  <h2 class="section-title">Earn up to 100 XP<br>every single day</h2>
+
+  <div class="xp-grid">
+    <div class="xp-card s">
+      <span class="xp-emoji">💪</span>
+      <div class="xp-label">Strength Training</div>
+      <div class="xp-value">+25</div>
+    </div>
+    <div class="xp-card c">
+      <span class="xp-emoji">🏃</span>
+      <div class="xp-label">Cardio</div>
+      <div class="xp-value">+25</div>
+    </div>
+    <div class="xp-card d">
+      <span class="xp-emoji">🥗</span>
+      <div class="xp-label">Healthy Diet</div>
+      <div class="xp-value">+20</div>
+    </div>
+    <div class="xp-card n">
+      <span class="xp-emoji">🚭</span>
+      <div class="xp-label">No Smoking</div>
+      <div class="xp-value">+20</div>
+    </div>
+    <div class="xp-card w">
+      <span class="xp-emoji">👣</span>
+      <div class="xp-label">8k+ Steps</div>
+      <div class="xp-value">+10</div>
+    </div>
+  </div>
+
+  <div class="max-xp">
+    <div>
+      <div class="max-xp-label">PERFECT DAY</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:2px;">All 5 activities completed</div>
+    </div>
+    <div class="max-xp-val">100 XP 🏆</div>
+  </div>
+
+  <div style="margin-top:20px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px;">
+    <div style="font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; margin-bottom:10px;">HOW TO LOG — just send a message</div>
+    <div class="code-block" style="background:var(--bg); border:none; padding:0; font-size:13px;">
+      <span style="color:var(--muted);">You:</span>  strength cardio diet<br>
+      <span style="color:var(--muted);">Bot:</span>  ✅ Logged! 70/100 XP 🔥<br><br>
+      <span style="color:var(--muted);">You:</span>  nosmoke steps&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--muted); font-size:11px;">← add more anytime</span><br>
+      <span style="color:var(--muted);">Bot:</span>  ✅ Updated! 100/100 XP 🏆
+    </div>
+  </div>
+</section>
+
+<!-- ── SMART REPLIES ────────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">03 — AI Intelligence</div>
+  <h2 class="section-title">Ask it anything.<br>It knows what you mean.</h2>
+
+  <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Every message is classified by Gemini before responding. Seven intent types, zero confusion.</p>
+
+  <div class="intent-grid">
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--green);">LOG</div>
+      <div class="intent-desc">"strength cardio diet" → Records your XP to Google Sheets</div>
+    </div>
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--blue);">STATUS</div>
+      <div class="intent-desc">"have I logged today?" → Shows your exact XP and what's pending</div>
+    </div>
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--gold);">FITNESS_Q</div>
+      <div class="intent-desc">"how much protein should I eat?" → Full detailed coaching answer</div>
+    </div>
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--purple);">CAPABILITIES</div>
+      <div class="intent-desc">"what can you do?" → Shows the full feature list</div>
+    </div>
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--orange);">CASUAL</div>
+      <div class="intent-desc">"thanks", "ok", "now what" → Short friendly reply</div>
+    </div>
+    <div class="intent-card">
+      <div class="intent-label" style="color:var(--muted);">UNRELATED</div>
+      <div class="intent-desc">Anything non-fitness → Politely redirects back to coaching</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 20px; display:flex; gap:14px; align-items:flex-start;">
+    <div style="font-size:20px; flex-shrink:0;">💡</div>
+    <div>
+      <div style="font-size:13px; font-weight:500; margin-bottom:4px;">Responses never cut off</div>
+      <div style="font-size:12px; color:var(--muted);">Quick replies use 600 tokens. Fitness questions use 1,500 tokens via <span style="font-family:'DM Mono',monospace; color:var(--green);">callGeminiDetailed()</span> — so detailed workout plans are always complete.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARCHITECTURE ───────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">04 — Architecture</div>
+  <h2 class="section-title">How the pieces<br>fit together</h2>
+
+  <div class="two-col" style="gap:32px; align-items:start;">
+    <div class="arch-flow">
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--green-dim); border-color:rgba(34,197,94,0.2);">📱</div>
+        <div class="arch-body">
+          <div class="arch-name">Your WhatsApp</div>
+          <div class="arch-desc">Send a message to the bot number</div>
+        </div>
+      </div>
+      <div class="arch-arrow">webhook POST</div>
+
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--blue-dim); border-color:rgba(59,130,246,0.2);">⚡</div>
+        <div class="arch-body">
+          <div class="arch-name">Meta Cloud API</div>
+          <div class="arch-desc">Forwards message to your server</div>
+        </div>
+      </div>
+      <div class="arch-arrow">HTTP POST /webhook</div>
+
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--purple-dim); border-color:rgba(168,85,247,0.2);">🖥️</div>
+        <div class="arch-body">
+          <div class="arch-name">Railway Server</div>
+          <div class="arch-desc">index.js — classifies intent, decides action</div>
+        </div>
+      </div>
+      <div class="arch-arrow">classify intent</div>
+
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--gold-dim); border-color:rgba(245,158,11,0.2);">🤖</div>
+        <div class="arch-body">
+          <div class="arch-name">Gemini 2.5 Flash</div>
+          <div class="arch-desc">Intent label + coaching answers</div>
+        </div>
+      </div>
+      <div class="arch-arrow">read / write log</div>
+
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--green-dim); border-color:rgba(34,197,94,0.2);">📊</div>
+        <div class="arch-body">
+          <div class="arch-name">Google Sheets</div>
+          <div class="arch-desc">Permanent storage — survives restarts</div>
+        </div>
+      </div>
+      <div class="arch-arrow">reply via Meta API</div>
+
+      <div class="arch-node">
+        <div class="arch-icon" style="background:var(--green-dim); border-color:rgba(34,197,94,0.2);">📱</div>
+        <div class="arch-body">
+          <div class="arch-name">Your WhatsApp</div>
+          <div class="arch-desc">Receives the bot's reply</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:12px; letter-spacing:1px;">CRON SCHEDULE (UTC hardcoded)</div>
+        <div class="code-block" style="background:var(--bg); border:none; padding:0; font-size:12px;">
+          <span class="ck">30 14</span> <span class="cv">* * *</span> <span class="cm">→ 8 PM IST poll</span><br>
+          <span class="ck">30 16</span> <span class="cv">* * *</span> <span class="cm">→ 10 PM reminder</span><br>
+          <span class="ck">30 18</span> <span class="cv">* * *</span> <span class="cm">→ 12 AM report</span><br>
+          <span class="ck">35 18</span> <span class="cv">*/14 * *</span> <span class="cm">→ sprint review</span>
+        </div>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:12px; letter-spacing:1px;">GOOGLE SHEETS COLUMNS</div>
+        <div class="code-block" style="background:var(--bg); border:none; padding:0; font-size:12px;">
+          A: Date &nbsp;&nbsp;&nbsp;B: Number &nbsp;C: Name<br>
+          D: Strength E: Cardio &nbsp;F: Diet<br>
+          G: NoSmoke H: Steps &nbsp;&nbsp;I: XP
+        </div>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;">
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:12px; letter-spacing:1px;">SMART CACHING</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.7;">Sheets data is cached in memory for 60 seconds. On every message, cache refreshes if stale. Writes go to Sheets immediately AND update the cache — so the next reply is instant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SETUP ──────────────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">05 — Setup</div>
+  <h2 class="section-title">Up and running<br>in 8 steps</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Meta Cloud API — Get your bot number</div>
+        <div class="step-desc">Go to developers.facebook.com → Create App → "Connect with customers through WhatsApp". In API Setup, note your Phone Number ID. In business.facebook.com → System Users → Generate a permanent token with <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--green);">whatsapp_business_messaging</span> permission.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Google Sheets — Create your database</div>
+        <div class="step-desc">Create a new sheet named FitQuest. Rename tab to <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--green);">DailyLog</span>. Add headers in row 1: Date | Number | Name | Strength | Cardio | Diet | NoSmoke | Steps | XP. Copy the Sheet ID from the URL.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Google Cloud — Service account for Sheets auth</div>
+        <div class="step-desc">console.cloud.google.com → New project → Enable Sheets API → Credentials → Service Account → Create key (JSON). Share your Google Sheet with the service account email (Editor access).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Gemini API Key — Free AI</div>
+        <div class="step-desc">Go to aistudio.google.com/apikey → Create API key → <strong>choose "Create API key in new project"</strong> (avoids quota issues with existing projects). Key starts with AIzaSy...</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Update index.js — your name and number</div>
+        <div class="step-desc">
+          <div class="code-block" style="margin-top:8px; font-size:12px;">
+<span class="ck">const</span> <span class="cv">MEMBERS</span> = [<br>
+&nbsp;&nbsp;{ name: <span class="cs">'Pratik'</span>, number: <span class="cs">'919800123456'</span> },<br>
+];<br>
+<span class="cm">// Format: 91 + 10-digit mobile, no + sign</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Create .env file</div>
+        <div class="step-desc">
+          <div class="code-block" style="margin-top:8px; font-size:12px;">
+META_TOKEN=<span class="cs">EAAxxxxxxxxxx</span><br>
+META_PHONE_ID=<span class="cs">12345678901234</span><br>
+VERIFY_TOKEN=<span class="cs">fitquest_secret_2024</span><br>
+GEMINI_API_KEY=<span class="cs">AIzaSyXXXXXXX</span><br>
+GOOGLE_SHEET_ID=<span class="cs">1BxiMV...upms</span><br>
+GOOGLE_SERVICE_ACCOUNT_JSON=<span class="cs">{"type":"service_account"...}</span><br>
+PORT=<span class="cs">3000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Test locally with ngrok</div>
+        <div class="step-desc">
+          <div class="code-block" style="margin-top:8px; font-size:12px;">
+node index.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># Terminal 1</span><br>
+npx ngrok http 3000 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># Terminal 2</span>
+          </div>
+          <div style="margin-top:8px;">Paste the ngrok HTTPS URL + <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--green);">/webhook</span> into Meta App → WhatsApp → Configuration → Webhook.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Deploy to Railway — runs 24/7</div>
+        <div class="step-desc">
+          <div class="code-block" style="margin-top:8px; font-size:12px;">
+git add . && git commit -m <span class="cs">"FitQuest bot"</span> && git push
+          </div>
+          <div style="margin-top:8px;">Connect your GitHub repo on railway.app → add all .env variables in the Variables tab → Railway gives you a permanent URL → update Meta webhook URL. Done.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COST ───────────────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">06 — Cost</div>
+  <h2 class="section-title">Almost free<br>to run forever</h2>
+
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="cost-service">Meta WhatsApp API</div>
+      <div class="cost-price">Free</div>
+      <div class="cost-note">User-initiated chats within 24h are free</div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-service">Google Gemini AI</div>
+      <div class="cost-price">Free</div>
+      <div class="cost-note">1,500 requests/day on free tier</div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-service">Google Sheets</div>
+      <div class="cost-price">Free</div>
+      <div class="cost-note">Sheets API is completely free</div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-service">Railway Hosting</div>
+      <div class="cost-price">~$5<span style="font-size:14px; font-weight:400;">/mo</span></div>
+      <div class="cost-note">≈ ₹420/month · Free trial available</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TROUBLESHOOT ───────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">07 — Troubleshooting</div>
+  <h2 class="section-title">Something broken?<br>Check this first.</h2>
+
+  <div class="trouble-list">
+    <div class="trouble-item">
+      <div class="trouble-icon">🔇</div>
+      <div>
+        <div class="trouble-q">Bot not responding to messages</div>
+        <div class="trouble-a">Your number must be in Meta's approved test recipients list. Go to API Setup → "To" → Manage phone number list → add and verify your number via OTP.</div>
+      </div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-icon">👤</div>
+      <div>
+        <div class="trouble-q">Bot calls me "Friend" instead of my name</div>
+        <div class="trouble-a">Your number isn't in the MEMBERS array. Format: 91 + 10 digits, no + sign, no spaces. Example: +91 98001 23456 → 919800123456</div>
+      </div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-icon">📊</div>
+      <div>
+        <div class="trouble-q">Google Sheets not saving data</div>
+        <div class="trouble-a">Check: (1) Sheet tab named exactly DailyLog — case sensitive. (2) Service account email has Editor access. (3) GOOGLE_SERVICE_ACCOUNT_JSON is valid JSON on one single line in .env.</div>
+      </div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-icon">🤖</div>
+      <div>
+        <div class="trouble-q">Gemini 429 quota error</div>
+        <div class="trouble-a">Create a new API key in a brand new project at aistudio.google.com. Using an existing Google Cloud project often inherits billing restrictions that zero out the free tier.</div>
+      </div>
+    </div>
+
+    <div class="trouble-item">
+      <div class="trouble-icon">⏰</div>
+      <div>
+        <div class="trouble-q">Poll firing at wrong time</div>
+        <div class="trouble-a">All crons are hardcoded in UTC. IST = UTC+5:30. 8 PM IST = 14:30 UTC → <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--green);">30 14 * * *</span>. Do not add timezone option — it's unreliable on Railway.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENV REFERENCE ──────────────────────────────── -->
+<section class="section fade-in">
+  <div class="section-label">08 — Reference</div>
+  <h2 class="section-title">Environment<br>variables</h2>
+
+  <div class="env-wrap">
+    <table class="env-table">
+      <tr>
+        <td>META_TOKEN</td>
+        <td>Permanent token from Meta System Users → Generate Token</td>
+      </tr>
+      <tr>
+        <td>META_PHONE_ID</td>
+        <td>Phone Number ID from Meta App → WhatsApp → API Setup</td>
+      </tr>
+      <tr>
+        <td>VERIFY_TOKEN</td>
+        <td>Any string you choose — must match what you type in Meta webhook settings</td>
+      </tr>
+      <tr>
+        <td>GEMINI_API_KEY</td>
+        <td>From aistudio.google.com/apikey — create in a new project</td>
+      </tr>
+      <tr>
+        <td>GOOGLE_SHEET_ID</td>
+        <td>Long string in your Sheet URL between /d/ and /edit</td>
+      </tr>
+      <tr>
+        <td>GOOGLE_SERVICE_<br>ACCOUNT_JSON</td>
+        <td>Entire contents of the downloaded service account JSON — paste as one line</td>
+      </tr>
+      <tr>
+        <td>PORT</td>
+        <td>Set to 3000 (Railway overrides automatically)</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  FitQuest Bot &nbsp;·&nbsp; Node.js + Meta API + Gemini + Google Sheets + Railway &nbsp;·&nbsp; Personal fitness tracking on WhatsApp 🏋️
+</footer>
+
+<script>
+// Scroll-triggered fade-ins
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+                                 
